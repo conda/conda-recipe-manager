@@ -45,11 +45,11 @@ jobs:
       runs-on: ubuntu-latest
       steps:
         - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
+        - uses: conda-incubator/setup-miniconda@8ee1f361103df19b6f8c8655fd3967a8ecb162d5 # v4.0.1
         # As a work around for https://github.com/anaconda/conda-anaconda-telemetry/issues/87 we now build
         # outside of the base conda environment.
         - name: Build package in conda build
           run: |
-            source $CONDA/bin/activate
             conda create --name build-env -y python=3.11 conda-build
             # Call the `conda-build` binary directly. Recent conda versions
             # don't register `conda build` as a subcommand, so `conda build`
