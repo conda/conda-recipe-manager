@@ -8,7 +8,7 @@ exclude: |
   )$
 repos:
 - repo: https://github.com/pre-commit/pre-commit-hooks
-  rev: v4.6.0
+  rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
   hooks:
   - id: check-added-large-files
     exclude_types: ["json", "yaml", "pdf", "html", "png"]
@@ -25,11 +25,11 @@ repos:
   - id: mixed-line-ending
   - id: trailing-whitespace
 - repo: https://github.com/shellcheck-py/shellcheck-py
-  rev: v0.10.0.1
+  rev: a6564f5d57444e123433a5c9af733e3975c77229  # frozen: v0.11.0.1-1
   hooks:
   - id: shellcheck
 - repo: https://github.com/python-jsonschema/check-jsonschema
-  rev: 0.29.1
+  rev: 5cd68003238a7d47422b94d96a5fa492667cc92c  # frozen: 0.40.0
   hooks:
   - id: check-github-actions
   - id: check-github-workflows
