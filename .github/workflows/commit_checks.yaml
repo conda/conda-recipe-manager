@@ -15,7 +15,7 @@ jobs:
   pre-commit:
       runs-on: ubuntu-latest
       steps:
-        - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
+        - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         - uses: ./.github/actions/setup-env
           with:
             python-version: "3.11"
@@ -33,7 +33,7 @@ jobs:
           #   - 3.11 is skipped as it is covered by the `pre-commit` job.
           python-version: ["3.12", "3.13", "3.14"]
       steps:
-        - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
+        - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         - uses: ./.github/actions/setup-env
           with:
             python-version: ${{ matrix.python-version }}
@@ -44,8 +44,8 @@ jobs:
   build-recipe-conda:
       runs-on: ubuntu-latest
       steps:
-        - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
-        - uses: conda-incubator/setup-miniconda@8ee1f361103df19b6f8c8655fd3967a8ecb162d5 # v4.0.1
+        - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        - uses: conda-incubator/setup-miniconda@be893c923ea9cf1cf7cd510fbdde27c7e18cbdcb # v4.1.0
         # As a work around for https://github.com/anaconda/conda-anaconda-telemetry/issues/87 we now build
         # outside of the base conda environment.
         - name: Build package in conda build
@@ -63,7 +63,7 @@ jobs:
   build-recipe-rattler:
       runs-on: ubuntu-latest
       steps:
-        - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
+        - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         - uses: ./.github/actions/setup-env
           with:
             python-version: "3.11"
