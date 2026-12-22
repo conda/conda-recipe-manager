@@ -53,8 +53,8 @@ jobs:
             convert-success: 0.95
             rattler-success: 0.70
     steps:
-      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
-      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: conda/conda-recipe-manager-test-data
           path: test_data
@@ -78,7 +78,7 @@ jobs:
             rattler-bulk-build -t -m ${{ matrix.rattler-success }} --inject-vars \
               test_data/recipes_v0/${{ matrix.test-directory }} --render-only \
               | tee logs/rbb_${{ matrix.test-directory }}.log
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: integration-logs-${{ matrix.test-directory }}
           path: logs/*.log
@@ -91,13 +91,13 @@ jobs:
     if: success() || failure()
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup-env
         with:
           python-version: "3.11"
       - name: Make artifact directory
         run: mkdir -p logs
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           merge-multiple: true
           path: logs/
