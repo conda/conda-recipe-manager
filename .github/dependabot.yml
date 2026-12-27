@@ -3,7 +3,7 @@
 version: 2
 updates:
   - package-ecosystem: github-actions
-    directories: ["/.github/workflows", "/.github/actions/setup-env"]
+    directories: ['/.github/workflows', '/.github/actions/setup-env']
     schedule:
       interval: weekly
     groups:
